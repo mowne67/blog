@@ -150,3 +150,16 @@ button, input { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Support sits after the last tool, before the footer. */
+.support { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 24px 48px; width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 56px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.support h2 { margin: 0; font-family: var(--sans); font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+.support p { margin: 6px 0 0; color: var(--muted); font-family: var(--sans); font-size: 14px; }
+.support-actions { display: flex; flex-wrap: wrap; align-items: start; gap: 12px; }
+.support-actions > a, .support summary { display: block; padding: 10px 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 13px; text-decoration: none; }
+.support-actions > a:hover, .support summary:hover { border-color: var(--brand); color: var(--brand); }
+.support details[open] { max-width: 232px; }
+.support details img { display: block; margin-top: 12px; background: #fff; }
+.support details p { margin-top: 10px; font-size: 13px; }
+.support details code { user-select: all; color: var(--ink); }
+.support details a { display: inline-block; margin-top: 10px; color: var(--brand); font-size: 13px; font-weight: 600; }
