@@ -7,6 +7,8 @@ tags: ["engineering", "ai", "tools"]
 
 Building Health Eligible has taken me across much more than model APIs: backend development, document processing, voice, evaluation, analytics, and cloud infrastructure. This is an inventory of the tools I've worked with along the way, based on the backend repository and its development history as of 4 October 2026.
 
+Read [ITO Health's launch announcement](https://itohealth.org/press/healtheligible-launch) for an overview of the screener.
+
 I've grouped them by the work they do. The application, development scripts, evaluation suites, and experiments have different stacks, so appearing here doesn't mean a tool is running in production today. This list covers directly used tools and explicit integrations, rather than every dependency pulled in by another package.
 
 ## The backend foundation
