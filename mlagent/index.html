@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf9">
-  <meta name="description" content="Turn tabular data into a tested scikit-learn predictor on your own machine. Explore a real MLAgent run and start training locally.">
-  <title>MLAgent — Local machine learning for tabular data</title>
+  <meta name="description" content="MLAgent is AI-driven AutoML for tabular data. An AI agent plans each experiment from the scores so far and explains why. Code scores every candidate on the same folds and packages the winner, on your own machine.">
+  <title>MLAgent: AI-driven AutoML for tabular data</title>
   <link rel="canonical" href="https://mlagent.mowne.co.in/">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="landing.css">
@@ -25,17 +25,17 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap navigation" aria-label="Main navigation">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>MLAgent</a>
-  <div class="navlinks"><a href="#how">How it works</a><a href="#app">Desktop app</a><a href="https://github.com/mowne67/ML-Agent#readme">Guide</a></div>
+  <div class="navlinks"><a href="#why">Why MLAgent</a><a href="#how">How it works</a><a href="#app">Desktop app</a><a href="https://github.com/mowne67/ML-Agent#readme">Guide</a></div>
   <a class="nav-action" href="https://github.com/mowne67/ML-Agent"><svg class="icon"><use href="#code"/></svg> GitHub</a>
 </nav></header>
 <main id="main">
   <div class="graph-paper">
   <section class="hero wrap">
     <div class="pitch">
-      <div class="category"><i></i> Local-first AutoML</div>
-      <h1>From table to<br>trained model.</h1>
-      <p>The planner suggests what to try. Every model is scored on the same folds. MLAgent packages the winner to predict on new rows.</p>
-      <div class="actions"><a class="button primary" href="#start"><svg class="icon"><use href="#terminal"/></svg> Get started</a><a class="button" href="#how" id="hero-replay"><svg class="icon"><use href="#rotate"/></svg> Replay a run</a></div>
+      <div class="category"><i></i> Tabular data · runs on your machine</div>
+      <h1>AI-planned<br>AutoML.</h1>
+      <p>An AI agent reads your table, studies each score and decides what to try next. It writes down why. Code scores every candidate on the same folds and packages the winner.</p>
+      <div class="actions"><a class="button primary" href="#start"><svg class="icon"><use href="#terminal"/></svg> Get started</a><a class="button" href="#why"><svg class="icon"><use href="#arrow"/></svg> See how it decides</a></div>
     </div>
     <figure class="landscape">
       <canvas id="surface" width="620" height="370" role="img" aria-label="Illustration of a blue score surface over two model parameters, with a blue marker for the selected experiment."></canvas>
@@ -72,11 +72,31 @@
     </div>
   </section>
   </div>
+  <section class="wrap section usp" id="why" aria-labelledby="why-title">
+    <div class="section-heading"><div><span class="section-label">Why MLAgent</span><h2 id="why-title">A search that reads<br>its own results.</h2></div><p>Grid and random search work through a fixed list of settings, whatever the scores say. MLAgent gives the search to an AI agent. It looks at what just happened and picks the next experiment, the way you would at the keyboard.</p></div>
+    <div class="usp-body">
+      <figure class="planner-log">
+        <figcaption><span>Planner log</span><span>Classification sample · 1,200 rows · OpenAI gpt-5.6-luna</span></figcaption>
+        <ol>
+          <li><div class="log-head"><span class="who code">Code</span><code>hist_gbdt</code><b>0.9672</b></div><p>Deterministic baseline: default gradient boosting, leakage and id columns dropped.</p></li>
+          <li class="won"><div class="log-head"><span class="who">Agent</span><code>hist_gbdt(max_depth=3)</code><b>0.9718 <small>winner</small></b></div><p>The initial hist_gbdt model is strong, so continue this family with one deliberate capacity change. Limiting tree depth to 3 may reduce overfitting while preserving nonlinear signal from x1, x2, and colour.</p></li>
+          <li><div class="log-head"><span class="who">Agent</span><code>hist_gbdt(max_depth=3, max_iter=200)</code><b>0.9694</b></div><p>The depth-3 hist_gbdt improved ROC AUC over the default. Test whether additional boosting iterations improve that best configuration while keeping preprocessing and tree depth unchanged.</p></li>
+        </ol>
+        <p class="log-note">Quoted from a real run. Three experiments in 16 seconds, using 2,755 planner tokens. The agent's second idea won. Its third didn't, and the ledger says so.</p>
+      </figure>
+      <div class="usp-points">
+        <article><h3>It explains every move.</h3><p>Each experiment carries the agent's reason for trying it, saved with the run. You see why a model was tried, as well as how it scored.</p></article>
+        <article><h3>It uses the AI you already have.</h3><p>Claude Code, Codex and OpenCode plan through the login you already use. The OpenAI API works too, and an offline planner needs no account at all.</p></article>
+        <article><h3>It never sees your rows.</h3><p>The agent gets column names, summary statistics and earlier scores. The data stays on your machine.</p></article>
+        <article><h3>It can't pick its own winner.</h3><p>Code checks each plan before it runs, scores every candidate on the same folds and ranks them by measured score. The holdout is scored once, at the end.</p></article>
+      </div>
+    </div>
+  </section>
   <div class="wrap process">
-    <div class="steps"><article><span>01 / Prepare</span><h3>Screen the data</h3><p>Review identifiers and columns that could leak the answer before training begins.</p></article><article><span>02 / Evaluate</span><h3>Compare on equal terms</h3><p>The planner suggests experiments. Each candidate runs on the same cross-validation folds.</p></article><article><span>03 / Export</span><h3>Keep the predictor</h3><p>Save the fitted pipeline, schema, leaderboard, and report together for the next batch of rows.</p></article></div>
+    <div class="steps"><article><span>01 / Prepare</span><h3>Screen the data</h3><p>Review identifiers and columns that could leak the answer before training begins.</p></article><article><span>02 / Evaluate</span><h3>Compare on equal terms</h3><p>The AI agent proposes each experiment from the scores so far. Every candidate runs on the same cross-validation folds.</p></article><article><span>03 / Export</span><h3>Keep the predictor</h3><p>Save the fitted pipeline, schema, leaderboard, and report together for the next batch of rows.</p></article></div>
   </div>
   <div class="planner-band" id="planners"><div class="wrap planners">
-    <span class="planner-intro">Choose your planner</span>
+    <span class="planner-intro">Pick the AI that plans</span>
     <span class="provider claude"><i aria-hidden="true">✳</i> Claude Code</span>
     <span class="provider"><b class="codex-icon" aria-hidden="true">›_</b> Codex</span>
     <span class="provider opencode"><b class="open-icon" aria-hidden="true"></b> OpenCode</span>

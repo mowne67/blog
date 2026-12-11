@@ -134,10 +134,6 @@ function startReplay() {
   scheduleNext();
 }
 
-get('hero-replay').addEventListener('click', () => {
-  startReplay();
-  replayButton.focus({ preventScroll: true });
-});
 replayButton.addEventListener('click', () => replaying ? nextStep() : startReplay());
 finishButton.addEventListener('click', () => {
   finishReplay();
