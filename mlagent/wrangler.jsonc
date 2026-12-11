@@ -6,5 +6,11 @@
   "assets": {
     "directory": "."
   },
-  "previews": {}
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "mlagent.mowne.co.in",
+      "custom_domain": true
+    }
+  ]
 }
