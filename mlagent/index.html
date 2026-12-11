@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="Turn tabular data into a tested scikit-learn predictor on your own machine. Explore a real MLAgent run and start training locally.">
+  <title>MLAgent — Local machine learning for tabular data</title>
+  <link rel="canonical" href="https://mlagent.mowne.co.in/">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="landing.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="landing.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="m2 23 8-14 6 10L23 6l11 19-8 5-6-10-5 10-6-10-3 5z"/></g></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M6 7a8 8 0 1 1-2 8M6 2v5h5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H4v13h4"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap navigation" aria-label="Main navigation">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>MLAgent</a>
+  <div class="navlinks"><a href="#how">How it works</a><a href="#app">Desktop app</a><a href="https://github.com/mowne67/ML-Agent#readme">Guide</a></div>
+  <a class="nav-action" href="https://github.com/mowne67/ML-Agent"><svg class="icon"><use href="#code"/></svg> GitHub</a>
+</nav></header>
+<main id="main">
+  <div class="graph-paper">
+  <section class="hero wrap">
+    <div class="pitch">
+      <div class="category"><i></i> Local-first AutoML</div>
+      <h1>From table to<br>trained model.</h1>
+      <p>The planner suggests what to try. Every model is scored on the same folds. MLAgent packages the winner to predict on new rows.</p>
+      <div class="actions"><a class="button primary" href="#start"><svg class="icon"><use href="#terminal"/></svg> Get started</a><a class="button" href="#how" id="hero-replay"><svg class="icon"><use href="#rotate"/></svg> Replay a run</a></div>
+    </div>
+    <figure class="landscape">
+      <canvas id="surface" width="620" height="370" role="img" aria-label="Illustration of a blue score surface over two model parameters, with a blue marker for the selected experiment."></canvas>
+      <figcaption><span><b>Fig. 01</b> &nbsp;/&nbsp; Search space illustration</span><button id="rotate-view" type="button"><svg class="icon"><use href="#rotate"/></svg> Rotate view</button></figcaption>
+    </figure>
+  </section>
+  <section class="wrap run-section" id="how" aria-labelledby="notebook-title">
+    <div class="run-heading">
+      <h2 id="notebook-title">Inside a training run.</h2>
+      <div class="run-controls">
+        <label for="run-select">Saved run</label>
+        <select id="run-select">
+          <option value="live4">Classification sample</option>
+          <option value="demo">Breast cancer demo</option>
+        </select>
+        <button class="button" type="button" id="run-replay"><svg class="icon"><use href="#rotate"/></svg> Replay</button>
+      </div>
+    </div>
+    <div class="notebook">
+      <div class="notebook-head">
+        <div><span class="metric-label">Dataset</span><strong id="dataset-name">Classification sample</strong><span id="dataset-size">1,200 rows · target y</span></div>
+        <div><span class="metric-label" id="model-label">Packaged model</span><strong id="winning-model">Gradient boosting · depth 3</strong></div>
+        <div><span class="metric-label">Mean CV ROC AUC</span><strong id="best-score">0.9718</strong></div>
+      </div>
+      <div class="replay-strip">
+        <span class="replay-indicator" aria-hidden="true"></span><p role="status" id="replay-status">Completed · 3 experiments scored on the same 5 folds.</p>
+        <button type="button" id="finish-replay" hidden>Show result</button>
+      </div>
+      <div class="results">
+        <div class="experiment-list"><h3>Experiments <small>in run order</small></h3><div id="experiment-rows"></div></div>
+        <div class="fold-detail"><h3 id="fold-title">Depth 3 across five folds</h3><div class="folds" id="folds"></div><p id="fold-caption">ROC AUC per validation fold. The scale starts at 0.94.</p></div>
+      </div>
+      <p class="run-note" id="run-note">All three models scored within one fold standard deviation of the winner.</p>
+    </div>
+  </section>
+  </div>
+  <div class="wrap process">
+    <div class="steps"><article><span>01 / Prepare</span><h3>Screen the data</h3><p>Review identifiers and columns that could leak the answer before training begins.</p></article><article><span>02 / Evaluate</span><h3>Compare on equal terms</h3><p>The planner suggests experiments. Each candidate runs on the same cross-validation folds.</p></article><article><span>03 / Export</span><h3>Keep the predictor</h3><p>Save the fitted pipeline, schema, leaderboard, and report together for the next batch of rows.</p></article></div>
+  </div>
+  <div class="planner-band" id="planners"><div class="wrap planners">
+    <span class="planner-intro">Choose your planner</span>
+    <span class="provider claude"><i aria-hidden="true">✳</i> Claude Code</span>
+    <span class="provider"><b class="codex-icon" aria-hidden="true">›_</b> Codex</span>
+    <span class="provider opencode"><b class="open-icon" aria-hidden="true"></b> OpenCode</span>
+    <span class="provider offline"><svg class="icon"><use href="#terminal"/></svg> Offline</span>
+  </div></div>
+  <section class="app-section" id="app"><div class="wrap">
+    <div class="section-heading"><div><span class="section-label">Desktop app</span><h2>Your runs, side by side.</h2></div><p>Watch experiments finish, ask your agent about a result, or fork a run to try a different approach.</p></div>
+    <img class="app-shot" src="app.png" width="2000" height="1129" loading="lazy" alt="MLAgent desktop app showing grouped runs, a three-model leaderboard, and a chat about the selected experiment.">
+  </div></section>
+  <section id="start" class="wrap section start"><div><span class="section-label">Quickstart</span><h2>Run it locally.</h2><p>Start with the built-in dataset and offline planner. You’ll need Git, Python 3.10 or newer, and <a href="https://docs.astral.sh/uv/">uv</a>.</p><a class="text-link" href="https://github.com/mowne67/ML-Agent#desktop-app">Desktop setup <svg class="icon"><use href="#external"/></svg></a></div>
+    <div class="shell"><div class="shell-head"><span><svg class="icon"><use href="#terminal"/></svg> Terminal</span><button id="copy-command" type="button"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div><pre><code id="commands">git clone https://github.com/mowne67/ML-Agent.git
+cd ML-Agent
+uv sync
+uv run mlagent run demo:breast_cancer \
+  --target target --planner fake</code></pre></div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>MLAgent</a><a href="https://github.com/mowne67/ML-Agent/releases">Releases</a><a href="https://github.com/mowne67/ML-Agent/issues">Issues</a></div></footer>
+</body></html>
