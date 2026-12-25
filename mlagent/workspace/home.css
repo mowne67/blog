@@ -388,6 +388,14 @@ summary {
   margin-top: 48px;
   overflow: hidden;
 }
+.promo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 48px;
+  border: 1px solid #27324b;
+  border-radius: 20px;
+}
 .runhead {
   padding: 20px 3.5%;
   border-bottom: 1px solid var(--line);
