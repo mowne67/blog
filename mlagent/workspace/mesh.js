@@ -234,24 +234,28 @@ function animateLandscape({ tracks, peaks }) {
 
 const decisions = [
   [
-    "Establish a baseline",
-    "MLAgent started with gradient boosting at its default settings. The first score gave the AI a reference for every change that followed.",
+    "Start with a baseline",
+    "Gradient boosting at its default settings scored 0.871. MLAgent had left out exit_survey, because customers only get that survey when they leave.",
   ],
   [
-    "Try shallower trees",
-    "The AI limited tree depth to six to reduce overfitting. The average score rose from 0.9672 to 0.9703.",
+    "Try a linear model",
+    "Logistic regression with scaled inputs raised the best score from 0.873 to 0.893. It predicts 1,000 rows in under 3 ms.",
   ],
   [
-    "Test a longer training run",
-    "The AI kept the depth limit and doubled the boosting rounds to 200. The score fell to 0.9684, below the previous result.",
+    "Compare more tree models",
+    "CatBoost matched the linear models at 0.893. XGBoost, LightGBM and random forest all scored lower.",
   ],
   [
-    "Switch to a linear model",
-    "More boosting rounds lowered the score. The AI tried logistic regression with scaled inputs and got the highest score of the run.",
+    "Combine several models",
+    "Stacking edged ahead with 0.894, but it takes up 11 MB and predicts seven times slower than logistic regression.",
+  ],
+  [
+    "Average the leaders",
+    "56% logistic regression plus 44% CatBoost scored 0.897, the best of the run. On the 480 customers held back from the search, it scored 0.92.",
   ],
 ];
 const trials = document.querySelectorAll(".results button");
-const points = document.querySelectorAll(".plot circle");
+const points = document.querySelectorAll(".picks circle");
 trials.forEach((trial, index) =>
   trial.addEventListener("click", () => {
     if (trial.getAttribute("aria-pressed") === "true") return;

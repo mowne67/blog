@@ -230,7 +230,7 @@ canvas {
   color: #a3d3ff;
 }
 h1 {
-  font-size: clamp(80px, 7.95vw, 123px);
+  font-size: clamp(60px, 6.2vw, 96px);
   font-weight: 600;
   letter-spacing: -0.047em;
   line-height: 0.96;
@@ -254,6 +254,11 @@ h1 span {
   color: #bcc5d6;
   margin: 28px 0 35px;
   text-wrap: pretty;
+}
+.intro .local {
+  margin-top: -21px;
+  text-wrap: balance;
+  color: #f8faff;
 }
 .actions {
   gap: 14px;
@@ -388,7 +393,8 @@ summary {
   margin-top: 48px;
   overflow: hidden;
 }
-.promo {
+.promo,
+.shot {
   display: block;
   width: 100%;
   height: auto;
@@ -458,6 +464,9 @@ summary {
 }
 .decision {
   min-width: 0;
+}
+.decision .labels {
+  padding: 0 0 14px;
 }
 .decision h3 {
   gap: 9px;
@@ -612,7 +621,7 @@ footer {
     gap: 10px;
   }
   h1 {
-    font-size: 8.7vw;
+    font-size: 6.6vw;
   }
   .hero {
     min-height: 535px;
@@ -713,8 +722,11 @@ footer {
     font-size: 18px;
     text-wrap: balance;
   }
+  .intro .local {
+    margin-top: -14px;
+  }
   h1 {
-    font-size: clamp(64px, 13vw, 90px);
+    font-size: clamp(48px, 10.5vw, 76px);
   }
   .actions,
   .version {
@@ -798,6 +810,12 @@ footer {
   .explorer {
     margin-top: 30px;
   }
+  .shot {
+    margin-top: 30px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 33% 0;
+  }
   .decision p {
     min-height: 4.8em;
   }
@@ -836,7 +854,7 @@ footer {
     padding-top: 32px;
   }
   h1 {
-    font-size: 17vw;
+    font-size: 13.2vw;
   }
   .intro p {
     font-size: 16px;
@@ -1063,14 +1081,17 @@ footer {
   .plot.in-view circle {
     animation: pinpoint 300ms ease-out backwards;
   }
-  .plot.in-view circle:nth-child(2) {
-    animation-delay: 300ms;
+  .plot.in-view .picks circle:nth-child(2) {
+    animation-delay: 225ms;
   }
-  .plot.in-view circle:nth-child(3) {
-    animation-delay: 635ms;
+  .plot.in-view .picks circle:nth-child(3) {
+    animation-delay: 600ms;
   }
-  .plot.in-view circle:nth-child(4) {
-    animation-delay: 985ms;
+  .plot.in-view .picks circle:nth-child(4) {
+    animation-delay: 900ms;
+  }
+  .plot.in-view .picks circle:nth-child(5) {
+    animation-delay: 1050ms;
   }
   .results button {
     transition:

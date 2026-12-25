@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="canonical" href="https://mlagent.mowne.co.in/" />
     <meta name="theme-color" content="#050812" />
-    <title>MLAgent — ML development environment for Mac</title>
-    <meta
-      name="description"
-      content="Prepare data, review AI proposals, compare models and inspect prediction errors in one ML development environment for Mac."
-    />
+    <title>MLAgent: find the best model for your table</title>
+    <meta name="description" content="AutoML for Mac. Plan experiments with Claude Code, Codex or no AI at all, train every model on your Mac and check the winner on rows it has never seen." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mlagent.mowne.co.in/" />
+    <meta property="og:title" content="MLAgent: find the best model for your table" />
+    <meta property="og:description" content="AutoML for Mac. Plan experiments with Claude Code, Codex or no AI at all, train every model on your Mac and check the winner on rows it has never seen." />
+    <meta property="og:image" content="https://mlagent.mowne.co.in/workspace/promo.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="A table of customers under the words: Your table knows who's leaving." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="workspace/mark.svg" />
     <link rel="preload" as="font" href="workspace/InstrumentSans.ttf" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="workspace/home.css" />
@@ -66,10 +72,12 @@
     <main>
       <section class="hero wrap">
         <div class="intro">
-          <h1>AI-driven<br />AutoML<span>.</span></h1>
+          <h1>Find the best<br />model for<br />your table<span>.</span></h1>
           <p>
-            Give Agent Lab a goal. Review the experiments it proposes, then train models on your Mac and see where their predictions go wrong.
+            Pick a column to predict. MLAgent plans the experiments with Claude Code, Codex or no AI at
+            all, and keeps the model that scores best.
           </p>
+          <p class="local">Training runs on your Mac. AI planners never see your rows.</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.22.0/MLAgent-0.22.0-macos-arm64.dmg" download
               ><svg aria-hidden="true"><use href="#apple" /></svg>Download for Mac</a
@@ -88,25 +96,25 @@
           <a
             href="#example"
             class="peak best"
-            data-trial="3"
-            aria-label="Explore experiment 4, ROC AUC 0.9800"
+            data-trial="4"
+            aria-label="Explore experiment 15, ROC AUC 0.897"
             ><span class="tag"
-              ><svg><use href="#spark" /></svg>Best model <strong>0.9800</strong></span
+              ><svg><use href="#spark" /></svg>Best model <strong>0.897</strong></span
             ></a
           >
           <a
             href="#example"
             class="peak second"
-            data-trial="1"
-            aria-label="Explore experiment 2, ROC AUC 0.9703"
-            ><span class="tag">0.9703</span></a
+            data-trial="3"
+            aria-label="Explore experiment 13, ROC AUC 0.894"
+            ><span class="tag">0.894</span></a
           >
           <a
             href="#example"
             class="peak third"
             data-trial="2"
-            aria-label="Explore experiment 3, ROC AUC 0.9684"
-            ><span class="tag">0.9684</span></a
+            aria-label="Explore experiment 9, ROC AUC 0.893"
+            ><span class="tag">0.893</span></a
           >
         </div>
         <button class="motion" hidden aria-label="Pause landscape animation">
@@ -144,13 +152,21 @@
         <div class="title">
           <div>
             <div class="eyeline">Example run</div>
-            <h2>See why the AI switched models.</h2>
+            <h2>15 experiments, one winner.</h2>
           </div>
           <p>
-            After three experiments with gradient boosting, the agent tried a simpler model. Select an
-            experiment to see what changed and how it scored.
+            This is the churn run from the video. MLAgent ranked every model on 1,920 customers, then
+            scored the winner on 480 it had held back.
           </p>
         </div>
+        <img
+          class="shot"
+          src="workspace/run.webp"
+          width="2400"
+          height="1350"
+          loading="lazy"
+          alt="The finished run in MLAgent: an ensemble of two models won with 0.92 ROC AUC on held-out rows, above a ranked list of the 15 experiments"
+        />
         <div class="explorer">
           <div class="runhead">
             <span
@@ -163,18 +179,20 @@
               >
                 <rect x="3" y="4" width="18" height="16" rx="2" />
                 <path d="M3 10h18M10 10v10M3 15h18" /></svg
-              >Binary classification</span
-            ><span>1,200 rows <i></i> 5 features <i></i> 5 folds</span>
+              >Who is about to leave?</span
+            ><span>5 of the 15 experiments</span>
           </div>
           <div class="runbody">
             <div class="results">
               <div class="labels"><span>Experiment</span><span>ROC AUC ↑</span></div>
-              <button aria-pressed="false"><em>01</em>Gradient boosting<b>0.9672</b></button>
-              <button aria-pressed="false"><em>02</em>Limit depth to 6<b>0.9703</b></button>
-              <button aria-pressed="false"><em>03</em>Boost for 200 rounds<b>0.9684</b></button>
-              <button aria-pressed="true"><em>04</em>Logistic regression<b>0.9800</b></button>
+              <button aria-pressed="false"><em>01</em>Gradient boosting<b>0.871</b></button>
+              <button aria-pressed="false"><em>04</em>Logistic regression<b>0.893</b></button>
+              <button aria-pressed="false"><em>09</em>CatBoost<b>0.893</b></button>
+              <button aria-pressed="false"><em>13</em>Stacking<b>0.894</b></button>
+              <button aria-pressed="true"><em>15</em>Ensemble<b>0.897</b></button>
             </div>
             <div class="decision">
+              <div class="labels"><span>Best score so far</span><span>Each dot is an experiment</span></div>
               <svg class="plot" viewBox="0 0 420 165" aria-hidden="true">
                 <defs>
                   <linearGradient id="area" x2="0" y2="1">
@@ -182,45 +200,58 @@
                     <stop offset="1" stop-color="#397dff" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <path stroke="#27334d" d="M0 20h420M0 60h420M0 100h420" />
-                <path class="area" fill="url(#area)" d="M12 100 144 81 276 93 408 20V130H12Z" />
-                <path
-                  class="trend"
-                  pathLength="1"
-                  fill="none"
-                  stroke="#689fff"
-                  stroke-width="2"
-                  d="M12 100 144 81 276 93 408 20"
-                />
-                <g stroke="#8cb8ff" stroke-width="2" fill="#0a152d">
-                  <circle cx="12" cy="100" r="4" />
-                  <circle cx="144" cy="81" r="4" />
-                  <circle cx="276" cy="93" r="4" />
-                  <circle cx="408" cy="20" r="6" class="active" />
+                <path stroke="#27334d" d="M44 32.6h364" />
+                <path stroke="#27334d" d="M44 68.4h364" />
+                <path stroke="#27334d" d="M44 104.2h364" />
+                <path class="area" fill="url(#area)" d="M44 66.2H70V63.8H96H122V27.2H148H174V27.1H200H226H252V27.0H278H304H330H356V25.2H382H408V20.0V130H44Z" />
+                <path class="trend" pathLength="1" fill="none" stroke="#689fff" stroke-width="2" d="M44 66.2H70V63.8H96H122V27.2H148H174V27.1H200H226H252V27.0H278H304H330H356V25.2H382H408V20.0" />
+                <g fill="#6f86b8">
+                  <circle cx="70" cy="63.8" r="2.5" />
+                  <circle cx="96" cy="74.0" r="2.5" />
+                  <circle cx="148" cy="64.8" r="2.5" />
+                  <circle cx="174" cy="27.1" r="2.5" />
+                  <circle cx="200" cy="84.3" r="2.5" />
+                  <circle cx="226" cy="69.9" r="2.5" />
+                  <circle cx="278" cy="77.6" r="2.5" />
+                  <circle cx="304" cy="122.0" r="2.5" />
+                  <circle cx="330" cy="33.5" r="2.5" />
+                  <circle cx="382" cy="30.4" r="2.5" />
+                </g>
+                <g class="picks" stroke="#8cb8ff" stroke-width="2" fill="#0a152d">
+                  <circle cx="44" cy="66.2" r="4" />
+                  <circle cx="122" cy="27.2" r="4" />
+                  <circle cx="252" cy="27.0" r="4" />
+                  <circle cx="356" cy="25.2" r="4" />
+                  <circle cx="408" cy="20.0" r="6" class="active" />
+                </g>
+                <g fill="#a4b3d0" font-size="13">
+                  <text x="0" y="37.1">0.89</text>
+                  <text x="0" y="72.9">0.87</text>
+                  <text x="0" y="108.7">0.85</text>
                 </g>
                 <g text-anchor="middle" fill="#a4b3d0" font-size="13">
-                  <text x="12" y="147">01</text>
-                  <text x="144" y="147">02</text>
-                  <text x="276" y="147">03</text>
-                  <text x="408" y="147">04</text>
+                  <text x="44" y="150">01</text>
+                  <text x="122" y="150">04</text>
+                  <text x="252" y="150">09</text>
+                  <text x="356" y="150">13</text>
+                  <text x="408" y="150">15</text>
                 </g>
               </svg>
               <div aria-live="polite" aria-atomic="true">
                 <h3>
                   <svg aria-hidden="true"><use href="#spark" /></svg
-                  ><span>Switch to a linear model</span>
+                  ><span>Average the leaders</span>
                 </h3>
                 <p>
-                  More boosting rounds lowered the score. The AI tried logistic regression with scaled
-                  inputs and got the highest score of the run.
+                  56% logistic regression plus 44% CatBoost scored 0.897, the best of the run. On the 480 customers held back from the search, it scored 0.92.
                 </p>
               </div>
             </div>
           </div>
         </div>
         <p class="note">
-          Recorded run with the OpenAI planner. Scores are five-fold cross-validation averages. This
-          example had no separate test set.
+          Recorded run on generated customer data. It used the offline planner, so no AI chose these
+          experiments. Scores are ROC AUC, averaged over five folds.
         </p>
       </section>
       <section class="block wrap" id="workflow">
@@ -305,7 +336,7 @@ uv sync</code></pre>
             <p>The planner can propose new inputs, such as a ratio of two columns. Predictions in Try it update as you change the inputs, and numeric ones come with a range. You can also queue runs and score new data on a schedule. <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.22.0">Read the release notes</a>.</p>
           </details>
           <details>
-            <summary>What does AI-driven AutoML mean?</summary>
+            <summary>What does the AI do?</summary>
             <p>
               AutoML automates the search for a model. In MLAgent, an AI planner uses your table’s
               profile and past scores to choose a model, preprocessing steps, and settings for each
@@ -321,9 +352,9 @@ uv sync</code></pre>
           <details>
             <summary>Which models can it try?</summary>
             <p>
-              MLAgent tests scikit-learn pipelines including gradient boosting, random forests, and
-              linear models. The available choices depend on whether you’re predicting a category or a
-              number.
+              Linear models, random forests, nearest neighbors, gradient boosting with scikit-learn,
+              XGBoost, LightGBM and CatBoost, and combinations of these. MLAgent can also forecast time
+              series and cluster rows that have no labels.
             </p>
           </details>
           <details>
