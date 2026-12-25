@@ -96,25 +96,25 @@
           <a
             href="#example"
             class="peak best"
-            data-trial="4"
-            aria-label="Explore experiment 15, ROC AUC 0.897"
+            data-trial="5"
+            aria-label="Explore experiment 9, ROC AUC 0.898"
             ><span class="tag"
-              ><svg><use href="#spark" /></svg>Best model <strong>0.897</strong></span
+              ><svg><use href="#spark" /></svg>Best model <strong>0.898</strong></span
             ></a
           >
           <a
             href="#example"
             class="peak second"
             data-trial="3"
-            aria-label="Explore experiment 13, ROC AUC 0.894"
-            ><span class="tag">0.894</span></a
+            aria-label="Explore experiment 7, ROC AUC 0.895"
+            ><span class="tag">0.895</span></a
           >
           <a
             href="#example"
             class="peak third"
             data-trial="2"
-            aria-label="Explore experiment 9, ROC AUC 0.893"
-            ><span class="tag">0.893</span></a
+            aria-label="Explore experiment 4, ROC AUC 0.894"
+            ><span class="tag">0.894</span></a
           >
         </div>
         <button class="motion" hidden aria-label="Pause landscape animation">
@@ -152,11 +152,11 @@
         <div class="title">
           <div>
             <div class="eyeline">Example run</div>
-            <h2>15 experiments, one winner.</h2>
+            <h2>Claude plans.<br />The scores decide.</h2>
           </div>
           <p>
-            This is the churn run from the video. MLAgent ranked every model on 1,920 customers, then
-            scored the winner on 480 it had held back.
+            These are the customers from the video, with Claude Code deciding what to try next. MLAgent
+            scored every model on 1,920 of them, then tested the winner on 480 it had held back.
           </p>
         </div>
         <img
@@ -165,7 +165,7 @@
           width="2400"
           height="1350"
           loading="lazy"
-          alt="The finished run in MLAgent: an ensemble of two models won with 0.92 ROC AUC on held-out rows, above a ranked list of the 15 experiments"
+          alt="The finished run in MLAgent: an ensemble of four models won with 0.92 ROC AUC on held-out rows, above a ranked list of the 9 experiments"
         />
         <div class="explorer">
           <div class="runhead">
@@ -180,16 +180,17 @@
                 <rect x="3" y="4" width="18" height="16" rx="2" />
                 <path d="M3 10h18M10 10v10M3 15h18" /></svg
               >Who is about to leave?</span
-            ><span>5 of the 15 experiments</span>
+            ><span>6 of the 9 experiments</span>
           </div>
           <div class="runbody">
             <div class="results">
               <div class="labels"><span>Experiment</span><span>ROC AUC ↑</span></div>
               <button aria-pressed="false"><em>01</em>Gradient boosting<b>0.871</b></button>
-              <button aria-pressed="false"><em>04</em>Logistic regression<b>0.893</b></button>
-              <button aria-pressed="false"><em>09</em>CatBoost<b>0.893</b></button>
-              <button aria-pressed="false"><em>13</em>Stacking<b>0.894</b></button>
-              <button aria-pressed="true"><em>15</em>Ensemble<b>0.897</b></button>
+              <button aria-pressed="false"><em>02</em>Logistic regression<b>0.893</b></button>
+              <button aria-pressed="false"><em>04</em>Add new inputs<b>0.894</b></button>
+              <button aria-pressed="false"><em>07</em>Shallow CatBoost<b>0.895</b></button>
+              <button aria-pressed="false"><em>08</em>CatBoost with new inputs<b>0.891</b></button>
+              <button aria-pressed="true"><em>09</em>Ensemble<b>0.898</b></button>
             </div>
             <div class="decision">
               <div class="labels"><span>Best score so far</span><span>Each dot is an experiment</span></div>
@@ -200,41 +201,36 @@
                     <stop offset="1" stop-color="#397dff" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <path stroke="#27334d" d="M44 32.6h364" />
-                <path stroke="#27334d" d="M44 68.4h364" />
-                <path stroke="#27334d" d="M44 104.2h364" />
-                <path class="area" fill="url(#area)" d="M44 66.2H70V63.8H96H122V27.2H148H174V27.1H200H226H252V27.0H278H304H330H356V25.2H382H408V20.0V130H44Z" />
-                <path class="trend" pathLength="1" fill="none" stroke="#689fff" stroke-width="2" d="M44 66.2H70V63.8H96H122V27.2H148H174V27.1H200H226H252V27.0H278H304H330H356V25.2H382H408V20.0" />
+                <path stroke="#27334d" d="M44 47.5h364" />
+                <path stroke="#27334d" d="M44 80.8h364" />
+                <path stroke="#27334d" d="M44 114.1h364" />
+                <path class="area" fill="url(#area)" d="M44 110.0H89.5V37.6H135V35.5H180.5V32.7H226H271.5V30.8H317V30.4H362.5H408V20.0V130H44Z" />
+                <path class="trend" pathLength="1" fill="none" stroke="#689fff" stroke-width="2" d="M44 110.0H89.5V37.6H135V35.5H180.5V32.7H226H271.5V30.8H317V30.4H362.5H408V20.0" />
                 <g fill="#6f86b8">
-                  <circle cx="70" cy="63.8" r="2.5" />
-                  <circle cx="96" cy="74.0" r="2.5" />
-                  <circle cx="148" cy="64.8" r="2.5" />
-                  <circle cx="174" cy="27.1" r="2.5" />
-                  <circle cx="200" cy="84.3" r="2.5" />
-                  <circle cx="226" cy="69.9" r="2.5" />
-                  <circle cx="278" cy="77.6" r="2.5" />
-                  <circle cx="304" cy="122.0" r="2.5" />
-                  <circle cx="330" cy="33.5" r="2.5" />
-                  <circle cx="382" cy="30.4" r="2.5" />
+                  <circle cx="135" cy="35.5" r="2.5" />
+                  <circle cx="226" cy="33.3" r="2.5" />
+                  <circle cx="271.5" cy="30.8" r="2.5" />
                 </g>
                 <g class="picks" stroke="#8cb8ff" stroke-width="2" fill="#0a152d">
-                  <circle cx="44" cy="66.2" r="4" />
-                  <circle cx="122" cy="27.2" r="4" />
-                  <circle cx="252" cy="27.0" r="4" />
-                  <circle cx="356" cy="25.2" r="4" />
+                  <circle cx="44" cy="110.0" r="4" />
+                  <circle cx="89.5" cy="37.6" r="4" />
+                  <circle cx="180.5" cy="32.7" r="4" />
+                  <circle cx="317" cy="30.4" r="4" />
+                  <circle cx="362.5" cy="43.8" r="4" />
                   <circle cx="408" cy="20.0" r="6" class="active" />
                 </g>
                 <g fill="#a4b3d0" font-size="13">
-                  <text x="0" y="37.1">0.89</text>
-                  <text x="0" y="72.9">0.87</text>
-                  <text x="0" y="108.7">0.85</text>
+                  <text x="0" y="52.0">0.89</text>
+                  <text x="0" y="85.3">0.88</text>
+                  <text x="0" y="118.6">0.87</text>
                 </g>
                 <g text-anchor="middle" fill="#a4b3d0" font-size="13">
                   <text x="44" y="150">01</text>
-                  <text x="122" y="150">04</text>
-                  <text x="252" y="150">09</text>
-                  <text x="356" y="150">13</text>
-                  <text x="408" y="150">15</text>
+                  <text x="89.5" y="150">02</text>
+                  <text x="180.5" y="150">04</text>
+                  <text x="317" y="150">07</text>
+                  <text x="362.5" y="150">08</text>
+                  <text x="408" y="150">09</text>
                 </g>
               </svg>
               <div aria-live="polite" aria-atomic="true">
@@ -243,15 +239,15 @@
                   ><span>Average the leaders</span>
                 </h3>
                 <p>
-                  56% logistic regression plus 44% CatBoost scored 0.897, the best of the run. On the 480 customers held back from the search, it scored 0.92.
+                  MLAgent blended half CatBoost with half logistic regression for 0.898, the best of the run. On the 480 customers held back from the search, it scored 0.92.
                 </p>
               </div>
             </div>
           </div>
         </div>
         <p class="note">
-          Recorded run on generated customer data. It used the offline planner, so no AI chose these
-          experiments. Scores are ROC AUC, averaged over five folds.
+          Recorded run on generated customer data, planned by Claude Code. Scores are ROC AUC, averaged
+          over five folds. The top eight are too close to call.
         </p>
       </section>
       <section class="block wrap" id="workflow">

@@ -235,23 +235,27 @@ function animateLandscape({ tracks, peaks }) {
 const decisions = [
   [
     "Start with a baseline",
-    "Gradient boosting at its default settings scored 0.871. MLAgent had left out exit_survey, because customers only get that survey when they leave.",
+    "MLAgent started with gradient boosting at its default settings, which scored 0.871. It had left out exit_survey, because customers only get that survey when they leave.",
   ],
   [
-    "Try a linear model",
-    "Logistic regression with scaled inputs raised the best score from 0.873 to 0.893. It predicts 1,000 rows in under 3 ms.",
+    "Try something simpler",
+    "Claude wrote that “default boosting may overfit” on a table this small. It tried logistic regression, and the score jumped to 0.893.",
   ],
   [
-    "Compare more tree models",
-    "CatBoost matched the linear models at 0.893. XGBoost, LightGBM and random forest all scored lower.",
+    "Invent new inputs",
+    "Claude added columns that a linear model can’t work out itself, such as support tickets per login. The score edged up to 0.894.",
   ],
   [
-    "Combine several models",
-    "Stacking edged ahead with 0.894, but it takes up 11 MB and predicts seven times slower than logistic regression.",
+    "Give trees another chance",
+    "Claude went back to boosting with very shallow trees and a slow learning rate. At 0.895, it was the best single model.",
+  ],
+  [
+    "Know when to stop",
+    "New inputs didn’t help CatBoost, and the score fell to 0.891. Claude ended the search with six experiments to spare.",
   ],
   [
     "Average the leaders",
-    "56% logistic regression plus 44% CatBoost scored 0.897, the best of the run. On the 480 customers held back from the search, it scored 0.92.",
+    "MLAgent blended half CatBoost with half logistic regression for 0.898, the best of the run. On the 480 customers held back from the search, it scored 0.92.",
   ],
 ];
 const trials = document.querySelectorAll(".results button");
