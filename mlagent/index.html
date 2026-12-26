@@ -6,11 +6,11 @@
     <link rel="canonical" href="https://mlagent.mowne.co.in/" />
     <meta name="theme-color" content="#050812" />
     <title>MLAgent: find the best model for your table</title>
-    <meta name="description" content="AutoML for Mac. Plan experiments with Claude Code, Codex or no AI at all, train every model on your Mac and check the winner on rows it has never seen." />
+    <meta name="description" content="AutoML for Mac and Linux. Plan experiments with Claude Code, Codex or no AI at all, train every model on your computer and check the winner on rows it has never seen." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mlagent.mowne.co.in/" />
     <meta property="og:title" content="MLAgent: find the best model for your table" />
-    <meta property="og:description" content="AutoML for Mac. Plan experiments with Claude Code, Codex or no AI at all, train every model on your Mac and check the winner on rows it has never seen." />
+    <meta property="og:description" content="AutoML for Mac and Linux. Plan experiments with Claude Code, Codex or no AI at all, train every model on your computer and check the winner on rows it has never seen." />
     <meta property="og:image" content="https://mlagent.mowne.co.in/workspace/promo.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
@@ -58,7 +58,7 @@
         <a href="#workflow">How it works</a><a href="#example">Example run</a><a href="#setup">Setup</a
         ><a href="#faq">FAQ</a>
       </nav>
-      <a class="github" href="https://github.com/mowne67/ML-Agent/tree/v0.24.0"
+      <a class="github" href="https://github.com/mowne67/ML-Agent/tree/v0.25.0"
         ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
           class="external"
           aria-hidden="true"
@@ -77,17 +77,18 @@
             Pick a column to predict. MLAgent plans the experiments with Claude Code, Codex or no AI at
             all, and keeps the model that scores best.
           </p>
-          <p class="local">Training runs on your Mac. AI planners never see your rows.</p>
+          <p class="local">Training runs on your computer. AI planners never see your rows.</p>
           <div class="actions">
-            <a class="button primary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.24.0/MLAgent-0.24.0-macos-arm64.dmg" download
+            <a class="button primary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-macos-arm64.dmg" download
               ><svg aria-hidden="true"><use href="#apple" /></svg>Download for Mac</a
             >
+            <a class="button secondary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-linux-x64.deb" download>Download for Linux</a>
             <a class="button secondary" href="#example"
               >Explore a run <svg aria-hidden="true"><use href="#arrow" /></svg
             ></a>
           </div>
           <div class="version">
-            <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.24.0">v0.24.0</a> <i></i> Apple silicon DMG <i></i> <a href="#setup">Sets up Python for you</a>
+            <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.25.0">v0.25.0</a> <i></i> Apple silicon, Linux x64 <i></i> <a href="#setup">Sets up Python for you</a>
           </div>
           <div class="version">
             <a href="#first-open">macOS blocks the first open. Here’s how to allow it.</a>
@@ -293,16 +294,17 @@
         <div>
           <div class="eyeline">Setup</div>
           <h2>Start your first run.</h2>
-          <a class="button primary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.24.0/MLAgent-0.24.0-macos-arm64.dmg" download
+          <a class="button primary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-macos-arm64.dmg" download
             ><svg aria-hidden="true"><use href="#apple" /></svg>Download for Mac</a
           >
+          <a class="button secondary" href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-linux-x64.deb" download>Download for Linux</a>
           <p>
-            <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.24.0/MLAgent-0.24.0-macos-arm64.zip" download>Download ZIP instead</a> · <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.24.0/MLAgent-0.24.0-SHA256SUMS.txt">SHA-256 checksums</a>
+            <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-macos-arm64.zip" download>Mac ZIP</a> · <a href="#linux">Other Linux downloads</a> · <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-SHA256SUMS.txt">SHA-256 checksums</a>
           </p>
-          <p>This build is for Apple silicon. Apple hasn’t notarized it, so macOS blocks it the first time. <a href="#first-open">Allow it once</a> and it opens normally after that.</p>
+          <p>The Mac build is for Apple silicon. Apple hasn’t notarized it, so macOS blocks it the first time. <a href="#first-open">Allow it once</a> and it opens normally after that.</p>
         </div>
         <div>
-          <h3 id="first-open">Install MLAgent</h3>
+          <h3 id="first-open">Install on a Mac</h3>
           <ol>
             <li>Open the DMG and drag MLAgent into Applications.</li>
             <li>
@@ -322,6 +324,21 @@
             You do this once. After that, MLAgent installs new versions itself when you quit. Apple describes
             the same steps in <a href="https://support.apple.com/en-us/102445">Safely open apps on your Mac</a>.
           </p>
+          <h3 id="linux">Install on Linux</h3>
+          <p>On Debian or Ubuntu, run this in the folder with the download, then open MLAgent from the app menu.</p>
+          <div class="command">
+            <pre><code>sudo apt install ./MLAgent-0.25.0-linux-x64.deb</code></pre>
+            <button type="button" aria-live="polite">Copy</button>
+          </div>
+          <p>
+            Choose <strong>Set up MLAgent</strong> on the first launch. It downloads about 600 MB and uses about
+            1.5 GB of disk. MLAgent tells you when a new version is out, and you install it the same way.
+          </p>
+          <p>
+            On an ARM computer, get the <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-linux-arm64.deb" download>arm64 .deb</a>. On another
+            distribution, unpack the <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-linux-x64.tar.gz" download>x64</a> or
+            <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.25.0/MLAgent-0.25.0-linux-arm64.tar.gz" download>arm64</a> .tar.gz and start <code>MLAgent/mlagent</code>.
+          </p>
           <h3>Choose a planner</h3>
           <p>
             In <strong>New run</strong>, choose a planner you’ve signed in to, such as Claude Code or
@@ -334,7 +351,7 @@
             commands.
           </p>
           <div class="command">
-            <pre><code>git clone -b v0.24.0 https://github.com/mowne67/ML-Agent.git
+            <pre><code>git clone -b v0.25.0 https://github.com/mowne67/ML-Agent.git
 cd ML-Agent
 uv sync</code></pre>
             <button type="button" aria-live="polite">Copy</button>
@@ -345,13 +362,13 @@ uv sync</code></pre>
         <h2>FAQ</h2>
         <div>
           <details>
-            <summary>What’s new in 0.24?</summary>
+            <summary>What’s new in 0.25?</summary>
             <p>
-              A short tour shows new users around, and the assistant can answer questions about the app
-              itself. Since 0.23.0, MLAgent also updates itself: it installs a new version when you quit,
-              never during a run. If you have 0.22.1 or older, download this version by hand once.
-              Read the notes for <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.24.0">0.24.0</a>
-              and <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.23.0">0.23.0</a>.
+              MLAgent runs on Linux, on x64 and ARM computers. On a Mac it updates itself: it installs a new
+              version when you quit, never during a run. If your Mac has 0.22.1 or older, download this
+              version by hand once.
+              Read the notes for <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.25.0">0.25.0</a>
+              and <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.24.0">0.24.0</a>.
             </p>
           </details>
           <details>
@@ -399,7 +416,7 @@ uv sync</code></pre>
     </main>
     <footer class="wrap">
       <a class="brand" href="#top"><img src="workspace/mark.svg" alt="" />MLAgent</a
-      ><a href="https://github.com/mowne67/ML-Agent/tree/v0.24.0#readme">Documentation ↗</a>
+      ><a href="https://github.com/mowne67/ML-Agent/tree/v0.25.0#readme">Documentation ↗</a>
     </footer>
   </body>
 </html>

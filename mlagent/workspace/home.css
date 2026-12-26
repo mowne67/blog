@@ -261,6 +261,9 @@ h1 span {
   color: #f8faff;
 }
 .actions {
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
   gap: 14px;
 }
 .button {
@@ -389,7 +392,8 @@ summary {
 .split li strong {
   color: #f8faff;
 }
-#first-open {
+#first-open,
+#linux {
   scroll-margin-top: 32px;
 }
 .title {
@@ -518,6 +522,9 @@ summary {
 }
 .split .button {
   margin-top: 34px;
+}
+.split .button + .button {
+  margin-top: 14px;
 }
 .split p a {
   color: var(--blue);

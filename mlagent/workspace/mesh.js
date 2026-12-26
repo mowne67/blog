@@ -312,20 +312,21 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const copy = document.querySelector(".command button");
-copy.addEventListener("click", async () => {
-  const code = document.querySelector(".command code");
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    copy.textContent = "Copied";
-  } catch {
-    window.getSelection().selectAllChildren(code);
-    copy.textContent = "Selected";
-  }
-  setTimeout(() => {
-    copy.textContent = "Copy";
-  }, 2000);
-});
+for (const copy of document.querySelectorAll(".command button")) {
+  copy.addEventListener("click", async () => {
+    const code = copy.parentElement.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = "Copied";
+    } catch {
+      window.getSelection().selectAllChildren(code);
+      copy.textContent = "Selected";
+    }
+    setTimeout(() => {
+      copy.textContent = "Copy";
+    }, 2000);
+  });
+}
 
 const reveal = new IntersectionObserver(
   (entries) => {
