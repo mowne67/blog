@@ -89,6 +89,9 @@
           <div class="version">
             <a href="https://github.com/mowne67/ML-Agent/releases/tag/v0.22.1">v0.22.1</a> <i></i> Apple silicon DMG <i></i> <a href="#setup">Sets up Python for you</a>
           </div>
+          <div class="version">
+            <a href="#first-open">macOS blocks the first open. Here’s how to allow it.</a>
+          </div>
         </div>
         <div class="landscape">
           <canvas aria-hidden="true" width="2120" height="1380"></canvas>
@@ -296,14 +299,28 @@
           <p>
             <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.22.1/MLAgent-0.22.1-macos-arm64.zip" download>Download ZIP instead</a> · <a href="https://github.com/mowne67/ML-Agent/releases/download/v0.22.1/MLAgent-0.22.1-SHA256SUMS.txt">SHA-256 checksums</a>
           </p>
-          <p>This build is for Apple silicon. Apple hasn’t notarized it, so macOS may block it on first launch. You can allow it in Privacy &amp; Security.</p>
+          <p>This build is for Apple silicon. Apple hasn’t notarized it, so macOS blocks it the first time. <a href="#first-open">Allow it once</a> and it opens normally after that.</p>
         </div>
         <div>
-          <h3>Install MLAgent</h3>
+          <h3 id="first-open">Install MLAgent</h3>
+          <ol>
+            <li>Open the DMG and drag MLAgent into Applications.</li>
+            <li>
+              Open MLAgent. macOS says it can’t check the app for malware. Choose
+              <strong>Done</strong>, not Move to Trash.
+            </li>
+            <li>
+              Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>. Scroll
+              down to Security, click <strong>Open Anyway</strong> next to MLAgent and confirm.
+            </li>
+            <li>
+              Choose <strong>Set up MLAgent</strong>. It downloads about 300 MB to install Python and the
+              machine-learning libraries in its own folder, which takes a few minutes and about 1 GB of disk.
+            </li>
+          </ol>
           <p>
-            Open the DMG and drag MLAgent into Applications. On first launch, choose
-            <strong>Set up MLAgent</strong>. It downloads about 300 MB to install Python and the
-            machine-learning libraries in its own folder, which takes a few minutes and about 1 GB of disk.
+            macOS may ask again when you install a new version. Apple describes the same steps in
+            <a href="https://support.apple.com/en-us/102445">Safely open apps on your Mac</a>.
           </p>
           <h3>Choose a planner</h3>
           <p>
