@@ -149,13 +149,17 @@
 
       <div class="collection-heading"><h3>Open-source tools</h3><a href="https://github.com/mowne67" target="_blank" rel="noopener">All on GitHub <span aria-hidden="true">↗</span></a></div>
       <div class="featured-tools">
-        <a class="featured-tool" href="https://github.com/mowne67/ML-Agent" target="_blank" rel="noopener">
+        <article class="featured-tool">
           <div class="tool-figure agent-figure" aria-hidden="true">
             <div class="pipeline-input"><span class="data-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tabular data</span></div>
             <div class="agent-boundary"><span class="planner-label">Agent proposes</span><div class="pipeline-step"><i></i>Validate the plan</div><div class="pipeline-step"><i></i>Run cross-validation</div><div class="pipeline-step"><i></i>Select the model</div><span class="code-label">Code decides</span></div>
           </div>
-          <div class="featured-copy"><div class="tool-category">Applied AI / Python</div><h3>ML-Agent <span aria-hidden="true">↗</span></h3><p>AutoML with a boundary around the agent. An LLM proposes experiments; ordinary code validates, runs and selects them.</p><span class="tool-footer">Explore the code <span aria-hidden="true">↗</span></span></div>
-        </a>
+          <div class="featured-copy"><div class="tool-category">Applied AI / Mac + Linux app, Python CLI</div><h3><a href="https://mlagent.mowne.co.in/" target="_blank" rel="noopener">MLAgent <span aria-hidden="true">↗</span></a></h3><p>AutoML with a boundary around the agent. Pick a column to predict and an LLM proposes the experiments. Ordinary code validates and runs them, and the best cross-validated score wins.</p>
+            <p>Training runs on your computer. The planner sees column names, summary statistics and past scores, never your rows.</p>
+            <details class="benchmark-setup"><summary>What it can do</summary><p>It predicts categories and numbers, forecasts time series and clusters rows that have no labels. It tries linear models, random forests, nearest neighbors, XGBoost, LightGBM and CatBoost, and averages the leaders when that scores better.</p><p>Plan with Claude Code, Codex, OpenCode or the OpenAI API, or use an offline planner with no account. By default MLAgent holds back 20% of the rows and scores the winner on them once.</p><p>Each run saves a predictor, a leaderboard and a report. The desktop app can also serve a model over a local API or export it to Docker. Some models also export to ONNX. It runs on Apple silicon Macs and on Linux, x64 or arm64.</p></details>
+            <div class="tool-footer"><a href="https://mlagent.mowne.co.in/" target="_blank" rel="noopener">mlagent.mowne.co.in <span aria-hidden="true">↗</span></a><a href="https://github.com/mowne67/ML-Agent" target="_blank" rel="noopener">Explore the code <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
         <article class="featured-tool">
           <figure class="tool-figure benchmark-figure" aria-labelledby="xlsx-benchmark-title">
             <figcaption id="xlsx-benchmark-title">Reading a million cells<span>Mixed values · standalone streaming API</span></figcaption>
