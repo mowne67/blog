@@ -60,8 +60,8 @@
           <p>Focused projects for applied AI, model explanations, ERP workflows, streaming Excel files, Word document processing, and JSON queries.</p>
         </div>
         <div class="rows tools">
-          <a class="row" href="https://github.com/mowne67/ML-Agent" target="_blank" rel="noopener">
-            <div class="n">01</div><div><h3>ML-Agent <span class="arw">↗</span></h3><p>Agentic AutoML for tabular data, with deterministic validation and model selection.</p></div>
+          <a class="row" href="https://mlagent.mowne.co.in/" target="_blank" rel="noopener">
+            <div class="n">01</div><div><h3>MLAgent <span class="arw">↗</span></h3><p>Agentic AutoML for tabular data, with deterministic validation and model selection.</p></div>
             <div class="ev"><div class="ev-row"><span>runtime</span><b>Python 3.10+</b></div><div class="ev-row"><span>output</span><b>model + report</b></div></div>
           </a>
           <a class="row" href="https://pypi.org/project/pyinterpret/" target="_blank" rel="noopener">
@@ -88,13 +88,14 @@
       </section>
 
       <section class="fig" aria-labelledby="ml-agent-heading">
-        <div class="fighd"><span>01 / ML-Agent</span><span class="r">planner proposes · code decides</span></div>
+        <div class="fighd"><span>01 / MLAgent</span><span class="r">planner proposes · code decides</span></div>
         <div class="plate"><div class="prose">
           <p class="kicker">Controlled AutoML</p><h2 id="ml-agent-heading">A hard boundary around the agent.</h2>
-          <p>ML-Agent profiles a tabular dataset and tests a small set of scikit-learn pipelines. An LLM can propose the next experiment, but ordinary code checks the plan, runs cross-validation, and chooses the winner. The planner receives column names, summary statistics, and earlier results—not the dataset rows.</p>
+          <p>MLAgent profiles a tabular dataset and tests scikit-learn, XGBoost, LightGBM and CatBoost models. Use it as a Mac or Linux app, or from the command line. An LLM can propose the next experiment, but ordinary code checks the plan, runs cross-validation, and chooses the winner. The planner receives column names, summary statistics, and earlier results—not the dataset rows.</p>
           <pre><code>uv sync
 uv run mlagent run demo:breast_cancer --target target --planner fake</code></pre>
           <p>Each run writes a predictor, schema, leaderboard, run record, and Markdown report. The offline planner exercises the full pipeline without an account; Codex, Claude, and OpenAI API planners are also supported.</p>
+          <p><a href="https://mlagent.mowne.co.in/" target="_blank" rel="noopener">See MLAgent and download the app <span>→</span></a></p>
           <p><a href="https://github.com/mowne67/ML-Agent" target="_blank" rel="noopener">Read the source and setup guide <span>→</span></a></p>
         </div></div>
       </section>
